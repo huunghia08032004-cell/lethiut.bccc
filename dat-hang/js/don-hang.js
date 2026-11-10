@@ -282,8 +282,7 @@ function downloadExcelMau(){
  var aoa=[['Mã ERP sản phẩm (bắt buộc)','Tên sản phẩm','Mã hàng','Mã đầu 69','Quy cách đóng gói (bắt buộc)','Số lượng đặt hàng (bắt buộc)']],miss=0;
  groups.forEach(function(g){g.rows.forEach(function(r){
   var e=(window.ERP&&ERP[r.code])||null,erp=e?(/^\d+$/.test(e[0])?Number(e[0]):e[0]):'';if(!e)miss++;
-  var un=String(r.un||'').toLowerCase(),dv=e?String(e[1]).toLowerCase():'',sl=(dv&&dv===un)?r.qty:r.pcs;
-  aoa.push([erp,(e&&e[3])||r.name.replace(' · HỎI LẠI SALES',''),r.code,e&&e[4]?e[4]:'',(e&&e[2])||('1/'+Math.round(r.pcs/r.qty)),sl])})});
+  aoa.push([erp,(e&&e[3])||r.name.replace(' · HỎI LẠI SALES',''),r.code,e&&e[4]?e[4]:'','PCS',r.pcs])})});
  var ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:30},{wch:60},{wch:20},{wch:16},{wch:28},{wch:26}];
  var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'sheet1');
  var fname='gio-hang-mau-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.xlsx';
